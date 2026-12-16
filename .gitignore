@@ -1,0 +1,5 @@
+# Filer som ska stanna på datorn och inte läggas upp på GitHub
+.DS_Store
+_backup_*/
+forslag.html
+PROJEKTKONTEXT.md

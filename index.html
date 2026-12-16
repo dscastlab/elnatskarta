@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vem äger elnätet här?</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css.css">
+</head>
+<body>
+<div id="map"></div>
+<div class="panel">
+  <h1>Vem äger elnätet här?</h1>
+  <p class="hint">Klicka var som helst i kartan, eller sök en adress.</p>
+  <form id="sok"><input id="q" placeholder="Adress eller ort" aria-label="Adress eller ort" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="forslag"><button>Sök</button>
+    <ul id="forslag" role="listbox" aria-label="Förslag" hidden></ul></form>
+  <button class="sec" id="gps" type="button">Använd min position</button>
+  <div id="res"></div>
+  <div class="forklaring" id="forklaring"></div>
+  <p class="hint small">Data: Energimarknadsinspektionen, nätkoncessioner för område (CC0). Elområden: Svenska kraftnät. Gränserna är ungefärliga.</p>
+</div>
+
+<label class="vaxel" title="Växla mellan ljust och mörkt läge">
+  <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+  <input type="checkbox" role="switch" id="tema" aria-label="Mörkt läge">
+  <svg class="mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+</label>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="config.js"></script>
+<script src="js/foretag.js"></script>
+<script src="js/ei.js"></script>
+<script src="js/svk.js"></script>
+<script src="js/sok.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

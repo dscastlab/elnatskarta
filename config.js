@@ -1,0 +1,104 @@
+// Inställningar för kartan. Ingen API-nyckel behövs.
+window.APP_CONFIG = {
+  // Stilfil (MapLibre-stil). Kan redigeras visuellt i Maputnik: https://maplibre.org/maputnik/
+  styleFile: 'styles/karta.json',
+
+  // Tema vid start: 'morkt', 'ljust' eller 'auto' (följer datorns inställning).
+  // Besökaren kan byta med reglaget på kartan, och valet sparas i webbläsaren.
+  tema: 'ljust',
+
+  // Reglagets plats på kartan: 'topp' (centrerat i överkant), 'nere-vanster' eller 'nere-hoger'
+  temaPlats: 'nere-vanster',
+
+  // Visa länken "Använd min position"? Dold tills vidare (december 2026), positionen gick inte att hämta på Daniels Mac.
+  visaMinPosition: false,
+
+  // Visa förslag på adresser och orter medan man skriver i sökrutan?
+  sokforslag: true,
+
+  // ---------- LJUST LÄGE (färgerna för mörkt läge finns längre ner) ----------
+
+  // Snabbjustering av färger utan att öppna stilfilen. Färgerna här går alltid före stilfilens.
+  // Har du ändrat en färg i Maputnik? Ta bort motsvarande rad här, annars syns inte ändringen.
+  farger: {
+    land: '#F1F9F5',
+    vatten: '#ACD2F8',
+    skog: '#C8E6D7',
+    bebyggelse: '#e7e6e2',
+    vagar: '#c0c4c4',
+    motorvagar: '#a9afb0',
+    jarnvag: '#b9bdbd',
+    ortnamn: '#26323d',
+    vattennamn: '#5b7f97'
+  },
+
+  // Detaljnivå: 'lag' (bara land, vatten, större vägar och städer),
+  //             'medel' (som ovan + skog, vägar, mindre orter),
+  //             'hog' (allt i stilen, även byggnader och gatunamn)
+  detaljniva: 'medel',
+
+  // När företagens färger syns på kartan:
+  //   'omrade'  = först vid klick, bara på området man klickat på
+  //   'foretag' = först vid klick, på alla områden som samma företag har
+  //   'alltid'  = hela tiden, på alla områden
+  visaFarg: 'omrade',
+
+  // Nätområden. Opacitet: 0 = osynlig, 1 = helt täckande.
+  nat: {
+    // Företagens egna färger står i js/foretag.js
+    foretagOpacitet: 0.25,                 // hur starkt området man klickat på färgas
+    ovrigaFarg: '#ffffff',                 // alla andra nätföretag
+    ovrigaOpacitet: 0.4,
+    ovrigaValdFarg: '#4d5b66',             // alla andra nätföretag när färgen visas vid klick (vitt syns knappt då)
+    ovrigaValdOpacitet: 0.25,
+    kantFarg: '#a9b2b3',                   // tunna gränser mellan nätområden
+    valdFarg: 'foretag'                    // linjen runt området man klickat på: 'foretag' = företagets färg, eller en färgkod
+  },
+
+  // Mörk yta över allt utanför Sverige. Opacitet: 0 = avstängd, 1 = helt täckande.
+  utanfor: { farg: '#000000', opacitet: 0.15 },
+
+  // Elområden (SE1–SE4)
+  elomrade: {
+    iPanelen: true,                        // visa elområdet för platsen man klickar på
+    paKartan: true,                        // streckade gränser och namnen SE1–SE4 på kartan
+    farg: '#4d5b66',                       // gränsernas och namnens färg
+    opacitet: 0.8
+  },
+
+  // ---------- MÖRKT LÄGE ----------
+  // Samma inställningar som ovan. Det som inte står här hämtas från det ljusa läget.
+  morkt: {
+    // Kartan i gråskala, färg bara på området man klickar på
+    farger: {
+      land: '#282828',
+      vatten: '#141414',
+      skog: '#303030',
+      bebyggelse: '#363636',
+      vagar: '#555555',
+      motorvagar: '#747474',
+      jarnvag: '#525252',
+      byggnader: '#404040',
+      granser: '#686868',
+      ortnamn: '#eeeeee',
+      vagnamn: '#b2b2b2',
+      vattennamn: '#949494',
+      textkant: '#171717'                  // kanten runt all text
+    },
+    nat: {
+      foretagOpacitet: 0.35,
+      ovrigaFarg: '#ffffff',
+      ovrigaOpacitet: 0.12,
+      ovrigaValdFarg: '#ffffff',
+      ovrigaValdOpacitet: 0.18,
+      kantFarg: '#6a6a6a',
+      valdFarg: 'foretag'
+    },
+    utanfor: { opacitet: 0.2 },
+    elomrade: { farg: '#c4c4c4' }
+  },
+
+  // Startvy
+  center: [16.5, 62.5], // [longitud, latitud]
+  zoom: 4.3
+};
