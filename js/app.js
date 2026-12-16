@@ -146,6 +146,17 @@ const kalltext = document.querySelector('.maplibregl-ctrl-attrib');
 if (kalltext) new ResizeObserver(() =>
   document.documentElement.style.setProperty('--kalla', kalltext.offsetHeight + 'px')).observe(kalltext);
 
+// Upp till 640 px bredd lägger MapLibre källtexten bakom en i-knapp, men öppnar den från start. Ha den stängd i stället.
+// Källorna står då i rutan (.bara-mobil i index.html), eftersom OpenStreetMap kräver att de syns när kartan öppnas.
+let iKnapp = false;
+function stangKalltext() {
+  const nu = !!kalltext?.classList.contains('maplibregl-compact');
+  if (nu && !iKnapp) kalltext.classList.remove('maplibregl-compact-show');
+  iKnapp = nu;
+}
+stangKalltext();
+map.on('resize', stangKalltext); // t.ex. när man vrider telefonen
+
 const pinEl = document.createElement('div'); pinEl.className = 'pin';
 const pin = new maplibregl.Marker({ element: pinEl });
 
@@ -479,6 +490,30 @@ if (cfg.sokforslag !== false) {
   lista.addEventListener('mousemove', e => { const li = e.target.closest('li'); if (li) markeraForslag([...lista.children].indexOf(li)); });
   lista.addEventListener('click', e => { const li = e.target.closest('li'); if (li) valjForslag([...lista.children].indexOf(li)); });
 }
+
+// ---- Fäll in rutan på mobil (knappen visas bara där, se css.css) ----
+// Infälld visar rutan en rad med svaret, t.ex. "Ellevio AB · SE3". Den är kvar infälld när man klickar i kartan.
+const panel = document.getElementById('panel'), fall = document.getElementById('fall'), kort = document.getElementById('kort');
+
+function fallIn(infalld) {
+  panel.classList.toggle('infalld', infalld);
+  fall.setAttribute('aria-expanded', String(!infalld));
+  fall.setAttribute('aria-label', infalld ? 'Fäll ut rutan' : 'Fäll in rutan');
+  if (infalld) { stangForslag(); falt.blur(); }
+}
+// Infälld går hela raden att trycka på, annars bara pilen
+document.getElementById('rubrikrad').addEventListener('click', e => {
+  if (panel.classList.contains('infalld')) fallIn(false);
+  else if (e.target.closest('#fall')) fallIn(true);
+});
+
+// Raden följer det som står i rutan
+new MutationObserver(() => {
+  const agare = [...new Set([...res.querySelectorAll('.owner')].map(o => o.textContent))].join(' / ');
+  const omrade = res.querySelector('#elomrade .row')?.textContent.match(/SE\d/g)?.join('/');
+  const text = agare ? agare + (omrade ? ' · ' + omrade : '') : res.textContent.trim();
+  if (text !== kort.textContent) kort.textContent = text;
+}).observe(res, { childList: true, subtree: true, characterData: true });
 
 document.getElementById('gps').hidden = cfg.visaMinPosition === false;
 document.getElementById('gps').addEventListener('click', () => {

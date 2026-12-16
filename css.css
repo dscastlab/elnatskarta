@@ -6,6 +6,10 @@ html,body{margin:0;height:100%;font:15px/1.45 system-ui,-apple-system,"Segoe UI"
 #map{position:absolute;inset:0}
 .panel{position:absolute;z-index:10;top:12px;left:12px;width:min(360px,calc(100% - 24px));background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:14px 16px}
 h1{font-size:18px;margin:0 0 4px}
+#fall,.kort{display:none}
+.hint a{color:inherit}
+/* Mobil: källtexten bakom i-knappen är stängd från start, så källorna står i rutan i stället (krav från OpenStreetMap) */
+@media(min-width:641px){.bara-mobil{display:none}}
 .hint{color:var(--mute);font-size:13px;margin:0 0 10px}
 .hint.small{margin:10px 0 0}
 form{position:relative;display:flex;gap:6px}
@@ -52,7 +56,18 @@ button.sec{background:transparent;color:var(--acc);padding:6px 0;text-decoration
 [data-tema=morkt] .maplibregl-ctrl-icon,[data-tema=morkt] .maplibregl-ctrl-attrib-button{filter:invert(1)}
 [data-tema=morkt] .maplibregl-ctrl.maplibregl-ctrl-attrib{background:rgba(28,28,28,.8);color:var(--mute)}
 [data-tema=morkt] .maplibregl-ctrl-attrib a{color:var(--mute)}
-/* Mobil: panelen ligger ovanför källtexten, vars höjd (--kalla) mäts i js/app.js */
+/* Mobil: rutan kan fällas in till en rad. Raden visar företaget på platsen man klickat på */
+@media(max-width:600px){
+.rubrikrad{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#fall{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:-10px -12px -8px 0;padding:0;background:transparent}
+#fall svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.infalld #fall svg{transform:rotate(180deg)}
+.infalld #innehall,.infalld h1{display:none}
+.infalld .rubrikrad{align-items:center;cursor:pointer}
+.infalld .kort{display:block;min-width:0;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.infalld #fall{margin:-12px -12px -12px 0}
+}
 /* Panelen ligger längst ner, så förslagen öppnas uppåt */
 @media(max-width:600px){#forslag{top:auto;bottom:calc(100% + 6px)}}
-@media(max-width:600px){.panel{top:auto;bottom:calc(var(--kalla,44px) + 18px)}}
+/* Mobil: rutan ligger ovanför källtexten, vars höjd (--kalla) mäts i js/app.js, och fyller bredden med 12 px luft på sidorna */
+@media(max-width:600px){.panel{top:auto;bottom:calc(var(--kalla,44px) + 18px);left:12px;right:12px;width:auto}}

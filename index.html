@@ -9,15 +9,21 @@
 </head>
 <body>
 <div id="map"></div>
-<div class="panel">
-  <h1>Vem äger elnätet här?</h1>
+<div class="panel" id="panel">
+  <div class="rubrikrad" id="rubrikrad">
+    <h1>Vem äger elnätet här?</h1>
+    <div class="kort" id="kort" aria-live="polite">Vem äger elnätet här?</div>
+    <button id="fall" type="button" aria-expanded="true" aria-controls="innehall" aria-label="Fäll in rutan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+  <div id="innehall">
   <p class="hint">Klicka var som helst i kartan, eller sök en adress.</p>
   <form id="sok"><input id="q" placeholder="Adress eller ort" aria-label="Adress eller ort" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="forslag"><button>Sök</button>
     <ul id="forslag" role="listbox" aria-label="Förslag" hidden></ul></form>
   <button class="sec" id="gps" type="button">Använd min position</button>
   <div id="res"></div>
   <div class="forklaring" id="forklaring"></div>
-  <p class="hint small">Data: Energimarknadsinspektionen, nätkoncessioner för område (CC0). Elområden: Svenska kraftnät. Gränserna är ungefärliga.</p>
+  <p class="hint small">Data: Energimarknadsinspektionen, nätkoncessioner för område (CC0). Elområden: Svenska kraftnät. Gränserna är ungefärliga.<span class="bara-mobil"> Karta: <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data från © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</span></p>
+  </div>
 </div>
 
 <label class="vaxel" title="Växla mellan ljust och mörkt läge">
