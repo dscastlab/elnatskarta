@@ -20,16 +20,20 @@ window.APP_CONFIG = {
 
   // Snabbjustering av färger utan att öppna stilfilen. Färgerna här går alltid före stilfilens.
   // Har du ändrat en färg i Maputnik? Ta bort motsvarande rad här, annars syns inte ändringen.
+  // Valda av Daniel 2026-12-17 i kartspec.html. Kommentaren är färgens namn i Figma-filen "00 Vattenfall - Brand - Tokens".
   farger: {
-    land: '#F1F9F5',
-    vatten: '#ACD2F8',
-    skog: '#C8E6D7',
-    bebyggelse: '#e7e6e2',
-    vagar: '#c0c4c4',
-    motorvagar: '#a9afb0',
-    jarnvag: '#b9bdbd',
-    ortnamn: '#26323d',
-    vattennamn: '#5b7f97'
+    land: '#F1F9F5',                       // brand/secondary/green/25
+    vatten: '#ACD2F8',                     // brand/blue/150
+    skog: '#C8E6D7',                       // brand/secondary/green/100
+    bebyggelse: '#E5E6E8',                 // neutral/neutral/75
+    byggnader: '#DCDEE0',                  // neutral/neutral/100. Visas bara i formulären
+    motorvagar: '#AAAEB3',                 // neutral/neutral/250
+    vagar: '#CBCED1',                      // neutral/neutral/150
+    jarnvag: '#AAAEB3',                    // neutral/neutral/250
+    ortnamn: '#373B3F',                    // neutral/neutral/650
+    vattennamn: '#0E66AA',                 // brand/blue/500
+    vagnamn: '#373B3F',                    // neutral/neutral/650. Visas bara i formulären
+    textkant: '#FFFFFF'                    // aura white, kanten runt all text
   },
 
   // Detaljnivå: 'lag' (bara land, vatten, större vägar och städer),
@@ -51,7 +55,7 @@ window.APP_CONFIG = {
     ovrigaOpacitet: 0.4,
     ovrigaValdFarg: '#4d5b66',             // alla andra nätföretag när färgen visas vid klick (vitt syns knappt då)
     ovrigaValdOpacitet: 0.25,
-    kantFarg: '#a9b2b3',                   // tunna gränser mellan nätområden
+    kantFarg: '#AAAEB3',                   // tunna gränser mellan nätområden, neutral/neutral/250
     valdFarg: 'foretag'                    // linjen runt området man klickat på: 'foretag' = företagets färg, eller en färgkod
   },
 
@@ -62,7 +66,7 @@ window.APP_CONFIG = {
   elomrade: {
     iPanelen: true,                        // visa elområdet för platsen man klickar på
     paKartan: true,                        // streckade gränser och namnen SE1–SE4 på kartan
-    farg: '#4d5b66',                       // gränsernas och namnens färg
+    farg: '#373B3F',                       // gränsernas och namnens färg, neutral/neutral/650
     opacitet: 0.8
   },
 
