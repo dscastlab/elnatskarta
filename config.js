@@ -20,7 +20,7 @@ window.APP_CONFIG = {
 
   // Snabbjustering av färger utan att öppna stilfilen. Färgerna här går alltid före stilfilens.
   // Har du ändrat en färg i Maputnik? Ta bort motsvarande rad här, annars syns inte ändringen.
-  // Valda av Daniel 2026-12-17 i kartspec.html. Kommentaren är färgens namn i Figma-filen "00 Vattenfall - Brand - Tokens".
+  // Valda av Daniel 2026-12-17 och 18 i kartspec.html. Kommentaren är färgens namn i Figma-filen "00 Vattenfall - Brand - Tokens".
   farger: {
     land: '#F1F9F5',                       // brand/secondary/green/25
     vatten: '#ACD2F8',                     // brand/blue/150
@@ -59,8 +59,8 @@ window.APP_CONFIG = {
     valdFarg: 'foretag'                    // linjen runt området man klickat på: 'foretag' = företagets färg, eller en färgkod
   },
 
-  // Mörk yta över allt utanför Sverige. Opacitet: 0 = avstängd, 1 = helt täckande.
-  utanfor: { farg: '#000000', opacitet: 0.15 },
+  // Tonplatta över allt utanför Sverige. Opacitet: 0 = avstängd, 1 = helt täckande.
+  utanfor: { farg: '#183046', opacitet: 0.3 }, // neutral/denim/700
 
   // Elområden (SE1–SE4)
   elomrade: {
@@ -73,21 +73,22 @@ window.APP_CONFIG = {
   // ---------- MÖRKT LÄGE ----------
   // Samma inställningar som ovan. Det som inte står här hämtas från det ljusa läget.
   morkt: {
-    // Kartan i gråskala, färg bara på området man klickar på
+    // Kartan i neutrala gråtoner, färg bara på området man klickar på.
+    // Valda av Daniel 2026-12-18 i kartspec.html, med färgernas namn i Figma-filen som ovan.
     farger: {
-      land: '#282828',
-      vatten: '#141414',
-      skog: '#303030',
-      bebyggelse: '#363636',
-      vagar: '#555555',
-      motorvagar: '#747474',
-      jarnvag: '#525252',
-      byggnader: '#404040',
-      granser: '#686868',
-      ortnamn: '#eeeeee',
-      vagnamn: '#b2b2b2',
-      vattennamn: '#949494',
-      textkant: '#171717'                  // kanten runt all text
+      land: '#373B3F',                     // neutral/neutral/650
+      vatten: '#0A0B0D',                   // neutral/neutral/850
+      skog: '#2B2E32',                     // neutral/neutral/700
+      bebyggelse: '#44484D',               // neutral/neutral/600
+      vagar: '#51565B',                    // neutral/neutral/550
+      motorvagar: '#6D7277',               // neutral/neutral/450
+      jarnvag: '#51565B',                  // neutral/neutral/550
+      byggnader: '#5F6469',                // neutral/neutral/500. Visas inte på kartan i dag
+      granser: '#686868',                  // visas inte i mörkt läge i dag, inte ur paletten
+      ortnamn: '#EDEEF0',                  // neutral/neutral/50
+      vagnamn: '#BBBEC2',                  // neutral/neutral/200. Visas inte på kartan i dag
+      vattennamn: '#9A9FA3',               // neutral/neutral/300
+      textkant: '#141619'                  // neutral/neutral/800, kanten runt all text
     },
     nat: {
       foretagOpacitet: 0.35,
@@ -95,11 +96,11 @@ window.APP_CONFIG = {
       ovrigaOpacitet: 0.12,
       ovrigaValdFarg: '#ffffff',
       ovrigaValdOpacitet: 0.18,
-      kantFarg: '#6a6a6a',
+      kantFarg: '#6D7277',                 // neutral/neutral/450
       valdFarg: 'foretag'
     },
-    utanfor: { opacitet: 0.2 },
-    elomrade: { farg: '#c4c4c4' }
+    utanfor: { farg: '#000000', opacitet: 0.4 }, // coal black
+    elomrade: { farg: '#CBCED1' }                // neutral/neutral/150
   },
 
   // Startvy
